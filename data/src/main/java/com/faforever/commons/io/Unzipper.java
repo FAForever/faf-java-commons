@@ -22,6 +22,7 @@ import static java.nio.file.StandardOpenOption.*;
 @Slf4j
 public final class Unzipper {
   public Results unzip() throws IOException, ArchiveException {
+    Path normalizedTarget = targetDirectory.toAbsolutePath().normalize();
     try (CountingInputStream countingInputStream = new CountingInputStream(inputStream);
          BufferedInputStream bufferedInputStream = new BufferedInputStream(countingInputStream, bufferSize);
          ArchiveInputStream archiveInputStream = new ArchiveStreamFactory()
@@ -36,7 +37,10 @@ public final class Unzipper {
           throw new ZipSlipException("Zip slip content detected. Aborting unzip process");
         }
 
-        Path targetFile = targetDirectory.resolve(entryPath);
+        Path targetFile = normalizedTarget.resolve(entryPath);
+        if (!targetFile.startsWith(normalizedTarget)) {
+          throw new ZipSlipException("Zip slip content detected. Aborting unzip process");
+        }
 
         if (archiveEntry.isDirectory()) {
           log.trace("Creating directory {}", targetFile);

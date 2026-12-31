@@ -206,7 +206,41 @@ class ServerMessageTest {
   fun deserializeGameInfoMessage() {
     val result = objectMapper.readValue<ServerMessage>(
       """
-        {"command":"game_info","visibility":"public","password_protected":false,"uid":13757471,"title":"Unit test","state":"closed","game_type":"custom","featured_mod":"faf","sim_mods":{},"mapname":"adaptive_archsimkats_valley.v0003","map_file_path":"maps/adaptive_archsimkats_valley.v0003.zip","host":"Brutus5000","num_players":0,"max_players":12,"hosted_at":"2024-02-06T12:45:50.000000010Z","launched_at":null,"rating_type":"global","rating_min":null,"rating_max":null,"enforce_rating_range":false,"teams":{}}
+        {
+			"uid": 2,
+			"title": "Test",
+			"host": "test",
+			"game_type": "custom",
+			"max_players": 8,
+			"num_players": 1,
+			"visibility": "public",
+			"password_protected": true,
+			"state": "closed",
+			"featured_mod": "faf",
+			"rating_type": "global",
+			"sim_mods": {},
+			"map_name": "8 - badlands_v4.v0001",
+			"map_file_path": "maps/8 - badlands_v4.v0001.zip",
+			"hosted_at": "2026-11-15T15:16:27.337489600Z",
+			"launched_at": null,
+			"rating_min": null,
+			"rating_max": null,
+			"enforce_rating_range": false,
+			"teams": {
+				"1": [
+					"test"
+				]
+			},
+			"team_ids": [
+				{
+					"team_id": 1,
+					"player_ids": [
+						1
+					]
+				}
+			],
+			"command": "game_info"
+		}
       """.trimIndent()
     )
 
